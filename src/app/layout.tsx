@@ -3,11 +3,14 @@ import { ThemeProvider } from "@/components/themes/provider"
 import "./globals.css";
 import { inter } from "./fonts";
 
-const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
+const vercelHost =
+  process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
 const metadataBase = new URL(
   "/",
-  process.env.BETTER_AUTH_URL ??
-    (vercelHost ? `https://${vercelHost}` : `http://localhost:${process.env.PORT ?? 3000}`),
+  process.env.BETTER_AUTH_URL ||
+    (vercelHost
+      ? `https://${vercelHost}`
+      : `http://localhost:${process.env.PORT ?? 3000}`),
 );
 const title = "Vercel with Neon Postgres | Next.js template";
 const description =
